@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>学术词汇 570 词复习</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="top-bar" aria-label="复习进度">
+        <div>
+          <p class="eyebrow">Academic Word List</p>
+          <h1>学术词汇匹配复习</h1>
+        </div>
+        <div class="stats-grid" aria-live="polite">
+          <div class="stat">
+            <span class="stat-label">待选词库</span>
+            <strong id="pendingCount">0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">正确词库</span>
+            <strong id="completedCount">0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">当前小轮</span>
+            <strong id="roundCount">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="progress-band" aria-label="整体进度">
+        <div class="progress-copy">
+          <span id="progressText">准备开始</span>
+          <span id="accuracyText">正确 0 次</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </section>
+
+      <section id="previewPanel" class="review-panel" aria-labelledby="previewTitle">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Round Preview</p>
+            <h2 id="previewTitle">本轮 10 个词</h2>
+          </div>
+          <button id="startRoundBtn" class="primary-btn" type="button">
+            <span aria-hidden="true">▶</span>
+            开始匹配
+          </button>
+        </div>
+        <div id="previewList" class="preview-list"></div>
+      </section>
+
+      <section id="gamePanel" class="game-panel" aria-label="词汇匹配" hidden>
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Drag Match</p>
+            <h2>英文词汇匹配</h2>
+          </div>
+          <button id="reshuffleBtn" class="ghost-btn" type="button">
+            <span aria-hidden="true">↻</span>
+            打乱备选
+          </button>
+        </div>
+
+        <div class="match-layout">
+          <div class="word-board">
+            <div class="board-title">
+              <span>英文</span>
+              <span>匹配区</span>
+            </div>
+            <div id="wordGrid" class="word-grid"></div>
+          </div>
+
+          <aside class="side-stack">
+            <div class="choices-panel">
+              <div class="board-title">
+                <span>备选库</span>
+                <span id="choiceCount">0</span>
+              </div>
+              <div id="choiceBank" class="choice-bank"></div>
+            </div>
+
+            <div class="completed-panel">
+              <div class="board-title">
+                <span>正确词库</span>
+                <span id="completedBankCount">0</span>
+              </div>
+              <div id="completedBank" class="completed-bank"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="finishedPanel" class="finished-panel" hidden>
+        <p class="eyebrow">Review Complete</p>
+        <h2>这一遍复习已完成</h2>
+        <p>570 个词都已经进入正确词库。可以重置后重新随机复习一遍。</p>
+        <button id="resetBtn" class="primary-btn" type="button">
+          <span aria-hidden="true">↺</span>
+          重新开始
+        </button>
+      </section>
+    </main>
+
+    <template id="wordSlotTemplate">
+      <article class="word-slot">
+        <div class="word-text"></div>
+        <div class="drop-zone">中文释义</div>
+      </article>
+    </template>
+
+    <template id="choiceTemplate">
+      <button class="choice-chip" type="button" draggable="true"></button>
+    </template>
+
+    <script src="words.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
